@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>معايدة لأختي الغالية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-1:#ffd3e8;--pink-2:#ff7ab6;--pink-3:#ff3b8f;--purple:#6a00f4;--red:#e63946;--card-bg:rgba(255,255,255,0.96);
+      --glass: rgba(255,255,255,0.12);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:'Cairo',sans-serif;display:flex;align-items:flex-start;justify-content:center;padding:18px;
+      background:linear-gradient(270deg,var(--pink-1),var(--pink-2),var(--purple),var(--red));background-size:600% 600%;animation:bgMove 18s linear infinite;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color:#3b2430;
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      body{animation:none}
+    }
+
+    @keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    .card{width:100%;max-width:440px;background:var(--card-bg);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,0.12);}
+
+    header{padding:22px 18px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0.3),transparent);} 
+    header h1{margin:0;font-size:1.45rem;color:var(--pink-3);font-weight:900}
+    header p{margin:8px 0 0 0;color:#5a2a3a;font-size:0.98rem}
+    .subtitle{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,var(--pink-2),var(--purple));color:#fff;font-weight:700;font-size:0.85rem}
+
+    .content{padding:16px;text-align:center}
+    
+    .photo{width:100%;height:100%;border-radius:14px;display:block;margin:0 auto 14px;box-shadow:0 12px 40px rgba(106,0,244,0.08)}
+
+    .message p{margin:8px 0;line-height:1.7;font-size:1rem}
+    .message .big{font-weight:800;color:var(--pink-3);font-size:1.05rem}
+
+    .controls{display:flex;gap:10px;justify-content:center;margin-top:14px;align-items:center}
+    .toggle{display:inline-flex;align-items:center;gap:8px;background:var(--glass);padding:8px 10px;border-radius:999px;border:1px solid rgba(0,0,0,0.05)}
+    .toggle button{background:transparent;border:0;color:inherit;font-weight:700;cursor:pointer}
+
+    .gift{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .box{width:96px;height:96px;border-radius:16px;background:linear-gradient(180deg,var(--pink-3),#ff2d7a);position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(255,58,143,0.18);transition:transform .28s}
+    .box:active{transform:translateY(3px)}
+    .box:focus{outline:3px solid rgba(106,0,244,0.12)}
+    .lid{position:absolute;top:-18px;left:10px;right:10px;height:28px;border-radius:12px;background:var(--purple)}
+    .ribbon{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:18px;height:36px;background:var(--pink-1);border-radius:6px}
+
+    .cta{font-weight:900;color:var(--pink-3)}
+
+    footer{padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.6),transparent);text-align:center;font-size:0.85rem;color:#7a3a49}
+
+    canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+
+    /* balloons */
+    .balloons{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .balloon{position:absolute;bottom:-120px;width:46px;height:60px;border-radius:50% 50% 48% 48%;animation:floatUp 10s linear infinite;opacity:.9}
+    .balloon::after{content:'';position:absolute;left:50%;bottom:-20px;width:2px;height:20px;background:rgba(0,0,0,.15)}
+    .balloon.pink{background:var(--pink-2)}
+    .balloon.purple{background:var(--purple)}
+    .balloon.red{background:var(--red)}
+    .balloon:nth-child(1){left:8%;animation-duration:12s}
+    .balloon:nth-child(2){left:28%;animation-duration:14s}
+    .balloon:nth-child(3){left:62%;animation-duration:13s}
+    .balloon:nth-child(4){left:82%;animation-duration:15s}
+
+    @keyframes floatUp{
+      0%{transform:translateY(0) rotate(-2deg)}
+      100%{transform:translateY(-120vh) rotate(4deg)}
+    }
+
+    /* small responsive tweaks */
+    @media (max-width:420px){header h1{font-size:1.25rem}.photo{height:220px}}
+  </style>
+</head>
+<body>
+
+  <div class="card" role="region" aria-label="معايدة لأختي">
+    <header>
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon pink"></span>
+        <span class="balloon purple"></span>
+        <span class="balloon red"></span>
+        <span class="balloon pink"></span>
+      </div>
+      <h1 id="greet-title">Batoul Birthday</h1>
+      <p>يا <strong id="sis-name">أختي الحبيبة</strong> — كل سنة وأنتِ بألف خير 🎉</p>
+      <div class="subtitle">كل عام وانتي بالف خير <b><i>-تبولة-</i></b>✨</div>
+    </header>
+
+    <div class="content">
+      <img id="sis-photo" class="photo" src="1.jpg" alt="صورة الأخت">
+      <div class="message" role="article" aria-label="رسالة معايدة">
+        <p class="big">أنتِ النعمة الحلوة بحياتي 🤍</p>
+        <p>الله يديم عليكِ الفرح والنجاح، ويحقق لكِ كل أمنياتك.</p>
+        <p>كل سنة وأنتِ أكثر إشراقًا وسعادة ✨</p>
+        <p>الله يقيمك بسلامة ياروحي👩‍🍼💖</p>
+      </div>
+
+      <div class="controls" aria-hidden="false">
+        <div class="toggle" role="group" aria-label="إعدادات الصوت والاهتزاز">
+          <button id="soundToggle" aria-pressed="false" title="تشغيل / إيقاف الصوت">🔊 صوت</button>
+          <button id="vibToggle" aria-pressed="true" title="تشغيل / إيقاف الاهتزاز">📳 اهتزاز</button>
+        </div>
+      </div>
+
+      <div class="gift">
+        <div id="giftBox" class="box" role="button" tabindex="0" aria-pressed="false" aria-label="فتح الهدية، اضغط أو اضغط بمفتاح الإدخال">
+          <div class="lid" aria-hidden="true"></div>
+          <div class="ribbon" aria-hidden="true"></div>
+        </div>
+        <div class="cta">اضغطي الهدية وشوفي المفاجأة 🎁</div>
+      </div>
+
+    </div>
+
+    <footer>صُنع بحب واحتراف — هدية من القلب 💜من اخوكي المهندس عدنان</footer>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script>
+    // بيانات سهلة التعديل
+    const SISTER_NAME = 'أختي الحبيبة';
+    const DEFAULT_PHOTO = 'https://via.placeholder.com/600x600/ffd3e8/6a0033?text=%D8%A3%D8%AE%D8%AA%D9%8A';
+
+    // عناصر آمنة (نتحقق قبل الاستخدام)
+    const nameEl = document.getElementById('sis-name');
+    if(nameEl) nameEl.textContent = SISTER_NAME;
+
+    const img = document.getElementById('sis-photo');
+    if(img) img.onerror = () => { img.src = DEFAULT_PHOTO };
+
+    // إعدادات مستخدم قابلة للتشغيل/الإيقاف
+    let soundEnabled = true;
+    let vibrationEnabled = true;
+
+    const soundBtn = document.getElementById('soundToggle');
+    const vibBtn = document.getElementById('vibToggle');
+
+    if(soundBtn){
+      soundBtn.addEventListener('click', ()=>{ soundEnabled = !soundEnabled; soundBtn.setAttribute('aria-pressed', String(!soundEnabled ? false : true)); soundBtn.style.opacity = soundEnabled? '1' : '0.5'; });
+    }
+    if(vibBtn){
+      vibBtn.addEventListener('click', ()=>{ vibrationEnabled = !vibrationEnabled; vibBtn.setAttribute('aria-pressed', String(vibrationEnabled)); vibBtn.style.opacity = vibrationEnabled? '1' : '0.5'; });
+    }
+
+    // --- WebAudio جينجل صغير بدون تحميل ملفات خارجية ---
+    let audioCtx = null;
+    function playJingle(){
+      if(!soundEnabled) return;
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // احترم إعدادات المستخدم
+      try{
+        if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const gain = audioCtx.createGain(); gain.connect(audioCtx.destination); gain.gain.setValueAtTime(0.0001, now);
+
+        // melodic sequence
+        const freqs = [880, 1046.5, 1318.5]; // A5, C6, E6 (simple triad)
+        let t = now;
+        freqs.forEach((f,i)=>{
+          const o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+          o.connect(gain);
+          o.start(t);
+          const dur = 0.18;
+          o.stop(t+dur);
+          gain.gain.linearRampToValueAtTime(0.12, t+0.01);
+          gain.gain.linearRampToValueAtTime(0.0001, t+dur);
+          t += 0.14;
+        });
+
+        // small and bright finishing tone
+        const o2 = audioCtx.createOscillator(); o2.type='triangle'; o2.frequency.setValueAtTime(1760, t);
+        o2.connect(gain); o2.start(t); o2.stop(t+0.12);
+        gain.gain.linearRampToValueAtTime(0.14, t+0.01);
+        gain.gain.linearRampToValueAtTime(0.0001, t+0.12);
+
+      }catch(e){ console.warn('Audio not available', e) }
+    }
+
+    // --- Vibration pattern ---
+    function doVibrate(){
+      if(!vibrationEnabled) return;
+      if('vibrate' in navigator){
+        try{ navigator.vibrate([200,100,200]); }catch(e){ /* ignored */ }
+      }
+    }
+
+    // --- Confetti (canvas) ---
+    const confettiCanvas = document.getElementById('confetti');
+    let ctx = null, W=0, H=0, particles = [];
+    if(confettiCanvas){
+      ctx = confettiCanvas.getContext('2d');
+      const resize = ()=>{ W = confettiCanvas.width = window.innerWidth; H = confettiCanvas.height = window.innerHeight };
+      window.addEventListener('resize', resize); resize();
+
+      function rand(min,max){ return Math.random()*(max-min)+min }
+      function createConfetti(x,y,amount=120){
+        for(let i=0;i<amount;i++){
+          particles.push({
+            x,y,
+            vx:rand(-6,6), vy:rand(-12,2),
+            size:Math.floor(rand(6,14)),
+            rot:rand(0,Math.PI*2), rotSpeed:rand(-0.12,0.12),
+            color: ['#ff7ab6','#ff3b8f','#6a00f4','#e63946','#ffd3e8'][Math.floor(Math.random()*5)],
+            life:Math.floor(rand(60,140))
+          });
+        }
+      }
+
+      function step(){
+        if(!ctx) return;
+        ctx.clearRect(0,0,W,H);
+        for(let i=particles.length-1;i>=0;i--){
+          const p = particles[i];
+          p.vy += 0.35; p.vx *= 0.995; p.x += p.vx; p.y += p.vy; p.rot += p.rotSpeed; p.life--;
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.7);
+          ctx.restore();
+          if(p.life<=0 || p.y>H+30) particles.splice(i,1);
+        }
+        requestAnimationFrame(step);
+      }
+      step();
+    }
+
+    // --- Hook up gift interaction safely ---
+    const gift = document.getElementById('giftBox');
+    if(gift){
+      const activate = ()=>{
+        // visual feedback
+        gift.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-12px) scale(1.04)'},{transform:'translateY(0) scale(1)'}],{duration:600,easing:'cubic-bezier(.2,.9,.2,1)'});
+        // vibration
+        doVibrate();
+        // sound
+        try{ playJingle(); }catch(e){}
+        // confetti
+        if(typeof createConfetti === 'function' && typeof window !== 'undefined'){
+          if(confettiCanvas) createConfetti(window.innerWidth/2, window.innerHeight/3, 180);
+        } else if(confettiCanvas){ // fallback local
+          createConfetti(window.innerWidth/2, window.innerHeight/3, 90);
+        }
+        // popup
+        showPopup('🎉 كل عام وأنتِ بألف خير يا batoul//معايدة خاصة من اخوكي المهندس عدنان💖');
+      };
+
+      // mouse / touch
+      gift.addEventListener('click', activate);
+
+      // keyboard (Enter / Space)
+      gift.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+          e.preventDefault(); activate();
+        }
+      });
+
+      // make gift reachable by screen-readers
+      gift.setAttribute('aria-live','polite');
+    }
+
+    // small accessible popup
+    function showPopup(text){
+      const el = document.createElement('div');
+      el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+      el.textContent = text;
+      Object.assign(el.style,{position:'fixed',left:'50%',top:'18%',transform:'translateX(-50%)',padding:'12px 18px',background:'linear-gradient(90deg,var(--pink-2),var(--purple))',color:'#fff',borderRadius:'12px',fontWeight:800,zIndex:10001});
+      document.body.appendChild(el);
+      setTimeout(()=>{el.style.transition='all .45s';el.style.opacity='0';el.style.transform='translateX(-50%) translateY(-12px)'},2400);
+      setTimeout(()=>el.remove(),3000);
+    }
+
+    // Respect reduced motion: disable heavy effects on preference
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      soundEnabled = false; vibrationEnabled = false;
+      if(soundBtn) soundBtn.style.opacity = '0.5';
+      if(vibBtn) vibBtn.style.opacity = '0.5';
+    }
+
+  </script>
+
+</body>
+</html>
